@@ -21,13 +21,16 @@ response = requests.get(
 )
 
 data = response.json()
+
+# with open("requst.json", "w", encoding="utf-8") as f:
+#     json.dump(data, f, ensure_ascii=False, indent=2)
 region = data["data"]["region"]
 
 
 
 
 matchlist = requests.get(
-    f"https://api.henrikdev.xyz/valorant/v3/matches/{region}/{name}/{tag}?size=10&mode=competitive",
+    f"https://api.henrikdev.xyz/valorant/v3/matches/{region}/{name}/{tag}?size=2&mode=competitive",
     headers={"Authorization":key,"Accept":"*/*"},
 )
 data = matchlist.json()
