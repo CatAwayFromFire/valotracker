@@ -1,6 +1,8 @@
 import requests
 import os
 from dotenv import load_dotenv
+from collections import Counter
+
 
 
 
@@ -57,28 +59,26 @@ class User():
             "kd": kd
         }
     def friends(self):
-        friendList = []
-        friendsDict = {}
-        print(type(self.matchlist))
+        all_players_tags = []
+
         for game in self.matchlist:
             players = game["players"]["all_players"]
-            for friend in players:
-                if self.name == friend["name"].lower() and friend["tag"] == self.tag:
-                    pass
-                else:
-                    friendList.append([friend["name"], friend["tag"]])
-                    friendsDict[friend["name"]+friend["tag"]] = 0
-        print(friendList)
-        print(friendsDict)
 
-        for friend in friendList:
-            friendsDict[friend["name"]+friend["tag"]] += 1
+            for player in players:
+                name = player.get("name", "").strip()
+                tag = player.get("tag", "").strip()
 
+                if name and tag:
+                    full_tag = f"{name}#{tag}"
+                    all_players_tags.append(full_tag)
 
+        counter = Counter(all_players_tags)
+        most_common_list = counter.most_common()
 
-        favorite = max(friendsDict.keys(), key= lambda x : friendsDict[x])
-        print(favorite)
-        return favorite
+        if len(most_common_list) > 1:
+            return most_common_list[1][0]  # (player_name, times_seen)
+        else:
+            return None
 
 
 

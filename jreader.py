@@ -1,25 +1,19 @@
 import json
 
 with open("requst.json", "r", encoding="utf-8") as f:
-    data= json.load(f)
+    data = json.load(f)
 
-name="TenZ"
-tag="00005"
-kills=0
-deaths=0
-killsList=[]
-deathsList=[]
+all_players_tags = []
 
+# Loop through each game in "data"
 for game in data["data"]:
+    # Access all players in the game
     players = game["players"]["all_players"]
+
+    # Loop through each player
     for player in players:
-        if player["name"].lower() == name.lower() and player["tag"] == tag:
-             kills+=player["stats"]["kills"]
-             killsList.append(player["stats"]["kills"])
-             deaths+=player["stats"]["deaths"]
-             deathsList.append(player["stats"]["deaths"])
+        # Combine name and tag
+        full_tag = player["name"] + "#" + player["tag"]
+        all_players_tags.append(full_tag)
 
-
-print(kills/deaths)
-print(killsList)
-print(deathsList)
+print(all_players_tags)

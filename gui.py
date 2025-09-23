@@ -26,7 +26,8 @@ if st.button("search"):
 
     df = pd.DataFrame({'Kills':kd["kills"], 'Deaths':kd["deaths"]})
 
-    st.write("Player that you've played the most: ", user.friends())
+    st.write("Player that you've played the most:  ")
+    st.badge(user.friends())
 
 
 
