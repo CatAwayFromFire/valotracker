@@ -56,6 +56,32 @@ class User():
             "deaths": deathsList,
             "kd": kd
         }
+    def friends(self):
+        friendList = []
+        friendsDict = {}
+        print(type(self.matchlist))
+        for game in self.matchlist:
+            players = game["players"]["all_players"]
+            for friend in players:
+                if self.name == friend["name"].lower() and friend["tag"] == self.tag:
+                    pass
+                else:
+                    friendList.append([friend["name"], friend["tag"]])
+                    friendsDict[friend["name"]+friend["tag"]] = 0
+        print(friendList)
+        print(friendsDict)
+
+        for friend in friendList:
+            friendsDict[friend["name"]+friend["tag"]] += 1
+
+
+
+        favorite = max(friendsDict.keys(), key= lambda x : friendsDict[x])
+        print(favorite)
+        return favorite
+
+
+
 
 
 
