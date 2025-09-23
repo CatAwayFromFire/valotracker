@@ -14,19 +14,21 @@ st.text_input("Username",key="username")
 st.text_input("Tag",key="tag")
 
 if st.button("search"):
-    print(st.session_state.username)
-    print(st.session_state.tag)
     user = profile(st.session_state.username,st.session_state.tag)
     st.write(user.name,"  #",user.tag)
+
+    st.image(user.profileInfo['card']['small'])
+
     user.getMatchlist()
     kd = user.KD()
-    st.image(user.profileInfo['card']['small'])
 
     st.badge(f"KD: {round(kd["kd"],2)}")
 
-    print(kd)
     df = pd.DataFrame({'Kills':kd["kills"], 'Deaths':kd["deaths"]})
-    print(df)
+
+    st.write("Player that you've played the most: ", user.friends())
+
+
 
     st.line_chart(df)
 

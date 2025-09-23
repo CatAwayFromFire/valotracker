@@ -28,6 +28,7 @@ class User():
             headers={"Authorization": key, "Accept": "*/*"},
         )
         matchlist = matchlist.json()
+        print(f"oto przed wpisanem  {type(matchlist['data'])}")
         self.matchlist = matchlist["data"]
 
     def KD(self):
@@ -45,7 +46,10 @@ class User():
                     deaths += player["stats"]["deaths"]
                     deathsList.append(player["stats"]["deaths"])
 
-        kd = (kills / deaths) if deaths else float('inf')
+        if deaths != 0:
+            kd=kills/deaths
+        else:
+            kd=kills
 
         return {
             "kills": killsList,
