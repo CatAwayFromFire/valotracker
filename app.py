@@ -46,8 +46,12 @@ class User():
                     deathsList.append(player["stats"]["deaths"])
 
         kd = (kills / deaths) if deaths else float('inf')
-        print(kd)
-        print(killsList)
-        print(deathsList)
+
+        return {
+            "kills": killsList,
+            "deaths": deathsList,
+            "kd": kd
+        }
+
 
 
